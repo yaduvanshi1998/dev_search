@@ -1,0 +1,14 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<h1> Are you sure You want to delete this record? </h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <a href="{% url 'projects' %}">Back</a>
+
+    <button type="submit">Delete</button>
+</form>
+
+{% endblock content %}

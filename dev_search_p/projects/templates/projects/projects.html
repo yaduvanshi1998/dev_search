@@ -1,0 +1,50 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>Projects Template</h1>
+
+<table style="border:1px solid black; margin:5px;">
+
+    <thead style="border:1px solid black; margin:5px;">
+        <tr style="border:1px solid black; margin:5px;">
+            
+            <th style="border:1px solid black; margin:5px;">Title</th>
+            <th style="border:1px solid black; margin:5px;">Description</th>
+            <th style="border:1px solid black; margin:5px;">Demo Link</th>
+            <th style="border:1px solid black; margin:5px;">Source Link</th>
+            <th style="border:1px solid black; margin:5px;">Tags</th>
+            <th style="border:1px solid black; margin:5px;">Vote Total</th>
+            <th style="border:1px solid black; margin:5px;">Vote Ratio</th>
+            <th style="border:1px solid black; margin:5px;">Created on</th>
+            <th style="border:1px solid black; margin:5px;">Check</th>
+            <th style="border:1px solid black; margin:5px;">Update</th>
+            <th style="border:1px solid black; margin:5px;">Delete</th>
+            
+        </tr>
+    </thead>
+    {% for project in projects %}
+    <tbody style="border:1px solid black; margin:5px;">
+        <tr style="border:1px solid black; margin:5px;">
+            {% comment %} <td style="border:1px solid black;">{{project.id}}</td> {% endcomment %}
+            <td style="border:1px solid black; margin:5px;">{{project.title}}</td>
+            <td style="border:1px solid black; margin:5px;">{{project.description}}</td>
+            <td style="border:1px solid black; margin:5px;">{{project.demo_link}}</td>
+            <td style="border:1px solid black; margin:5px;">{{project.source_link}}</td>
+            <td style="border:1px solid black; margin:5px;">
+                {% for tag in project.tags.all %}
+                    {{ tag.name }}
+                {% endfor %}
+            </td>
+            <td style="border:1px solid black; margin:5px;">{{project.vote_total}}</td>
+            <td style="border:1px solid black; margin:5px;">{{project.vote_ratio}} %</td>
+            <td style="border:1px solid black; margin:5px;">{{project.created}}</td>
+            <td style="border:1px solid black; margin:5px;"><a href="{% url 'project' project.id %}">View</a></td>
+            <td style="border:1px solid black; margin:5px;"><a href="{% url 'update_project' project.id %}">Edit</a></td>
+            <td style="border:1px solid black; margin:5px;"><a href="{% url 'delete_project' project.id %}">Delete</a></td>
+        </tr>
+    </tbody>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
