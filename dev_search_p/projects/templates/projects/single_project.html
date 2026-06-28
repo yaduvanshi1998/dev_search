@@ -1,0 +1,21 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<h1>Single project Template</h1>
+<p>Project id is {{pk}}</p>
+<p>Title: {{project_obj.title}}</p>
+<p>Description: {{project_obj.description}}</p>
+
+<p>Demo Link: {{project_obj.demo_link}}</p>
+<p>Source Link: {{project_obj.source_link}}</p>
+<p>Tags: 
+    {% for tag in project_obj.tags.all %}
+        {{ tag.name }}
+    {% endfor %}
+</p>
+<p>Vote Total: {{project_obj.vote_total}}</p>
+<p>Vote Ratio: {{project_obj.vote_ratio}} %</p>
+<p>Create on: {{project_obj.created}}</p>
+
+{% endblock content %}
